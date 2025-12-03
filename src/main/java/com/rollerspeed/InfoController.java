@@ -50,4 +50,10 @@ public class InfoController {
     public String eventos() {
         return "eventos";
     }
+
+    // Página: Corporativo
+    @GetMapping("/corporativo")
+    public String corporativo() {
+        return "corporativo";
+    }
 }

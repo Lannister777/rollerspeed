@@ -2,7 +2,6 @@ package com.rollerspeed.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -20,7 +19,8 @@ public class SecurityConfig {
         http
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers(
-                    "/", "/mision", "/vision", "/valores", "/servicios", "/eventos",
+                    "/", "/home", "/mision", "/vision", "/valores", "/servicios", "/eventos", "/corporativo",
+                    "/registro/**", "/clases/**", "/test/**",
                     "/css/**", "/js/**", "/images/**", "/webjars/**"
                 ).permitAll()
                 .requestMatchers("/admin", "/admin/**", "/admins", "/panel", "/dashboard").hasRole("ADMIN")

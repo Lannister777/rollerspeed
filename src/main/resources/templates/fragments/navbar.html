@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="https://www.thymeleaf.org/extras/spring-security">
+<head>
+  <meta charset="UTF-8">
+</head>
+<body>
+  <!-- Fragmento de navbar reutilizable -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+      <a class="navbar-brand" href="/">Roller Speed</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarRS" aria-controls="navbarRS" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarRS">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <!-- Dropdown: Valores Corporativos -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="navbarCorporativo" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              Valores Corporativos
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="navbarCorporativo">
+              <li><a class="dropdown-item" href="/corporativo">Corporativo</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="/mision">Misión</a></li>
+              <li><a class="dropdown-item" href="/vision">Visión</a></li>
+              <li><a class="dropdown-item" href="/valores">Valores</a></li>
+            </ul>
+          </li>
+          
+          <!-- Servicios -->
+          <li class="nav-item">
+            <a class="nav-link" href="/servicios">Servicios</a>
+          </li>
+          
+          <!-- Eventos -->
+          <li class="nav-item">
+            <a class="nav-link" href="/eventos">Eventos</a>
+          </li>
+          
+          <!-- Dropdown: Registro -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="navbarRegistro" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              Registro
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="navbarRegistro">
+              <li><a class="dropdown-item" href="/registro/estudiante">Inscripción de Estudiantes</a></li>
+              <li><a class="dropdown-item" href="/registro/instructor">Inscripción de Instructor</a></li>
+            </ul>
+          </li>
+          
+          <!-- Dropdown: Clases -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="navbarClases" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              Clases
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="navbarClases">
+              <li><a class="dropdown-item" href="/clases/estudiantes">Estudiantes</a></li>
+              <li><a class="dropdown-item" href="/clases/listar">Listar Estudiantes</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="/clases/calendario">Calendario u Horario de Clases</a></li>
+            </ul>
+          </li>
+        </ul>
+        
+        <!-- Indicador de sesión -->
+        <div class="d-flex ms-lg-3">
+          <!-- Autenticado: muestra saludo y botón de cerrar sesión -->
+          <div class="text-end" sec:authorize="isAuthenticated()">
+            <span class="text-light small me-2">Hola, <b sec:authentication="name"></b></span>
+            <form class="d-inline" method="post" th:action="@{/logout}">
+              <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+              <button type="submit" class="btn btn-outline-light btn-sm">Cerrar sesión</button>
+            </form>
+          </div>
+          <!-- Anónimo: muestra botón de iniciar sesión -->
+          <div class="text-end" sec:authorize="isAnonymous()">
+            <a class="btn btn-outline-light btn-sm" href="/login">Iniciar sesión</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+</body>
+</html>
+
